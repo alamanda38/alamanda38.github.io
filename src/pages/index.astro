@@ -1,7 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import PostList from '../components/PostList.astro';
+import { Image } from 'astro:assets';
 import Sparkle from '../components/Sparkle.astro';
+import sampul from '../assets/sampul.jpg';
 import { getPosts } from '../posts';
 import { SITE_TITLE, SITE_DESCRIPTION, AUTHOR, SOCIALS } from '../consts';
 
@@ -23,17 +25,26 @@ const jsonLd = {
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
   <section class="cover">
+    <Image
+      class="cover-photo"
+      src={sampul}
+      alt="Foto bersama rombongan di depan rumah makan Ingkung Cancut"
+      widths={[480, 768, 1100, 1472]}
+      sizes="(min-width: 46rem) 44rem, 100vw"
+      loading="eager"
+      fetchpriority="high"
+    />
     <Sparkle size={34} class="cover-sparkle" />
     <h1>
       Hai, aku <mark>{AUTHOR}</mark>
     </h1>
     <p class="hand">ini sudut kecilku di internet</p>
-    <p class="lead">Cerita, catatan, dan hal-hal yang sedang kupelajari.</p>
     <div class="cover-foot">
       <span>{handle}</span>
       <a href="#tulisan" aria-label="Lihat tulisan terbaru">&gt;&gt;&gt;</a>
     </div>
   </section>
+  <p class="lead">Cerita, catatan, dan hal-hal yang sedang kupelajari.</p>
 
   <section aria-labelledby="tulisan">
     <div class="section-head">
@@ -71,27 +82,48 @@ const jsonLd = {
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    min-height: 26rem;
-    padding: 2.5rem 2rem 1.4rem;
+    aspect-ratio: 2 / 3;
+    padding: clamp(1.5rem, 6vw, 2.5rem) clamp(1.25rem, 5vw, 2rem) 1.2rem;
     border-radius: 28px;
     overflow: hidden;
-    /* langit senja: biru keabuan ke hangat keemasan */
-    background:
-      radial-gradient(120% 70% at 85% 105%, rgba(214, 150, 62, 0.75) 0%, rgba(214, 150, 62, 0) 60%),
-      linear-gradient(180deg, #3d5673 0%, #55708c 42%, #8a8f96 72%, #a98a63 100%);
+    background: #2f3d33;
+  }
+  .cover :global(.cover-photo) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 60%;
+    border-radius: 0;
+  }
+  @media (min-width: 40rem) {
+    .cover {
+      aspect-ratio: 4 / 5;
+    }
   }
   .cover::before {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.35) 100%);
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.35) 30%, rgba(0, 0, 0, 0) 48%, rgba(0, 0, 0, 0) 80%, rgba(0, 0, 0, 0.5) 100%);
     pointer-events: none;
   }
-  .cover > * {
+  .cover h1,
+  .cover .hand,
+  .cover-foot {
     position: relative;
+    z-index: 2;
+  }
+  .cover::before {
+    z-index: 1;
+  }
+  .cover :global(.cover-photo) {
+    z-index: 0;
   }
   .cover :global(.cover-sparkle) {
     position: absolute;
+    z-index: 2;
     top: 1.6rem;
     right: 1.8rem;
   }
@@ -111,12 +143,11 @@ const jsonLd = {
     text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
   }
   .lead {
-    margin: 1.4rem 0 0;
-    max-width: 24rem;
-    font-size: 1.15rem;
+    margin: 1.5rem 0 0;
+    font-size: 1.25rem;
     font-weight: 600;
     line-height: 1.4;
-    color: #fff;
+    color: var(--text);
   }
   .cover-foot {
     margin-top: auto;
