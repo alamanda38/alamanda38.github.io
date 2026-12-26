@@ -1,0 +1,11 @@
+---
+interface Props {
+  size?: number;
+  class?: string;
+}
+const { size = 24, class: cls } = Astro.props;
+---
+
+<svg class:list={['sparkle', cls]} viewBox="0 0 24 24" width={size} height={size} aria-hidden="true">
+  <path fill="currentColor" d="M12 0c.9 6.6 4.4 10.1 12 12-7.6 1.9-11.100 5.400-12 12-.9-6.600-4.400-10.100-12-12C7.600 10.100 11.100 6.600 12 0z" />
+</svg>

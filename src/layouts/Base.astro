@@ -1,5 +1,8 @@
 ---
+import '@fontsource-variable/inter-tight';
+import '@fontsource-variable/caveat';
 import BaseHead from '../components/BaseHead.astro';
+import Sparkle from '../components/Sparkle.astro';
 import { SITE_TITLE, SITE_LANG, AUTHOR, SOCIALS } from '../consts';
 
 interface Props {
@@ -22,22 +25,14 @@ const nav = [
 <html lang={SITE_LANG}>
   <head>
     <BaseHead {...props} />
+    <meta name="theme-color" content="#101216" />
     <slot name="head" />
   </head>
   <body>
     <a class="skip" href="#konten">Langsung ke konten</a>
     <header class="site-header">
       <a class="brand" href="/">
-        <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
-          <g fill="var(--accent)">
-            <ellipse cx="16" cy="8" rx="5" ry="7" />
-            <ellipse cx="16" cy="8" rx="5" ry="7" transform="rotate(72 16 16)" />
-            <ellipse cx="16" cy="8" rx="5" ry="7" transform="rotate(144 16 16)" />
-            <ellipse cx="16" cy="8" rx="5" ry="7" transform="rotate(216 16 16)" />
-            <ellipse cx="16" cy="8" rx="5" ry="7" transform="rotate(288 16 16)" />
-          </g>
-          <circle cx="16" cy="16" r="3.2" fill="var(--accent-deep)" />
-        </svg>
+        <Sparkle size={20} />
         <span>{SITE_TITLE}</span>
       </a>
       <nav aria-label="Navigasi utama">
@@ -63,27 +58,18 @@ const nav = [
 
     <style is:global>
       :root {
-        --bg: #fffdf7;
-        --surface: #fff6dc;
-        --text: #2a2418;
-        --muted: #6f6650;
-        --line: #eadfbf;
-        --accent: #f2b705;
-        --accent-deep: #9a6a00;
-        --link: #7a5200;
-        color-scheme: light dark;
-      }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --bg: #17140d;
-          --surface: #221d11;
-          --text: #f3ecd9;
-          --muted: #b3a88a;
-          --line: #3a3220;
-          --accent: #f5c228;
-          --accent-deep: #c98f00;
-          --link: #f5c228;
-        }
+        --bg: #101216;
+        --panel: #1a1d24;
+        --text: #f5f5f2;
+        --muted: #a9adb8;
+        --line: #2a2e38;
+        --yellow: #ffe234;
+        --ink: #111111;
+        --card: #ffffff;
+        --card-muted: #5b5f6b;
+        --display: 'Inter Tight Variable', 'Inter Tight', system-ui, 'Segoe UI', sans-serif;
+        --hand: 'Caveat Variable', 'Caveat', 'Segoe Print', cursive;
+        color-scheme: dark;
       }
       *,
       *::before,
@@ -95,55 +81,83 @@ const nav = [
       }
       body {
         margin: 0 auto;
-        max-width: 42rem;
+        max-width: 46rem;
         padding: 0 1.25rem;
         background: var(--bg);
         color: var(--text);
-        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        font-family: var(--display);
         font-size: 1.0625rem;
         line-height: 1.7;
       }
       h1,
       h2,
       h3 {
-        font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
-        line-height: 1.2;
-        letter-spacing: -0.01em;
+        font-family: var(--display);
+        font-weight: 800;
+        line-height: 1.08;
+        letter-spacing: -0.035em;
         text-wrap: balance;
       }
       h1 {
-        font-size: clamp(2rem, 6vw, 2.75rem);
+        font-size: clamp(2.4rem, 8vw, 3.6rem);
         margin: 0 0 0.75rem;
       }
       h2 {
-        font-size: 1.5rem;
-        margin: 2.5rem 0 0.75rem;
+        font-size: clamp(1.6rem, 5vw, 2rem);
+        margin: 3rem 0 1rem;
+      }
+      /* Stabilo kuning ala sampul carousel */
+      mark,
+      .hl {
+        background: var(--yellow);
+        color: var(--ink);
+        padding: 0.02em 0.22em 0.06em;
+        border-radius: 0.14em;
+        -webkit-box-decoration-break: clone;
+        box-decoration-break: clone;
+      }
+      /* Tulisan tangan kuning bergaris bawah */
+      .hand {
+        font-family: var(--hand);
+        font-weight: 600;
+        color: var(--yellow);
+        font-size: 1.9rem;
+        line-height: 1.15;
+        letter-spacing: 0;
+        text-decoration: underline;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 0.18em;
+      }
+      .sparkle {
+        color: var(--yellow);
+        flex: none;
       }
       a {
-        color: var(--link);
+        color: var(--yellow);
         text-underline-offset: 0.2em;
       }
       a:hover {
         text-decoration-thickness: 2px;
       }
       :focus-visible {
-        outline: 2px solid var(--accent-deep);
+        outline: 2px solid var(--yellow);
         outline-offset: 3px;
-        border-radius: 4px;
+        border-radius: 6px;
       }
       img {
         max-width: 100%;
         height: auto;
+        border-radius: 16px;
       }
       pre {
         overflow-x: auto;
         padding: 1rem;
-        border-radius: 8px;
+        border-radius: 14px;
       }
       blockquote {
         margin: 1.5rem 0;
-        padding-left: 1rem;
-        border-left: 3px solid var(--accent);
+        padding: 0.25rem 0 0.25rem 1rem;
+        border-left: 4px solid var(--yellow);
         color: var(--muted);
       }
       .skip {
@@ -153,8 +167,11 @@ const nav = [
       .skip:focus {
         left: 1rem;
         top: 1rem;
-        background: var(--surface);
+        background: var(--yellow);
+        color: var(--ink);
         padding: 0.5rem 0.75rem;
+        border-radius: 8px;
+        z-index: 10;
       }
       .site-header {
         display: flex;
@@ -167,27 +184,32 @@ const nav = [
         display: inline-flex;
         align-items: center;
         gap: 0.5rem;
-        font-weight: 700;
+        font-weight: 800;
+        font-size: 1.2rem;
+        letter-spacing: -0.03em;
         color: var(--text);
         text-decoration: none;
       }
       .site-header nav {
         display: flex;
-        gap: 1.25rem;
+        gap: 0.4rem;
       }
       .site-header nav a {
-        color: var(--muted);
-        text-decoration: none;
-        padding: 0.25rem 0;
-        border-bottom: 2px solid transparent;
-      }
-      .site-header nav a:hover,
-      .site-header nav a[aria-current='page'] {
         color: var(--text);
-        border-bottom-color: var(--accent);
+        font-weight: 700;
+        text-decoration: none;
+        padding: 0.2rem 0.7rem;
+        border-radius: 8px;
+      }
+      .site-header nav a:hover {
+        background: var(--panel);
+      }
+      .site-header nav a[aria-current='page'] {
+        background: var(--yellow);
+        color: var(--ink);
       }
       main {
-        padding: 2rem 0 3rem;
+        padding: 1rem 0 3rem;
         min-height: 60vh;
       }
       .site-footer {
@@ -208,33 +230,77 @@ const nav = [
       .muted {
         color: var(--muted);
       }
+
+      /* Kartu putih membulat untuk daftar tulisan */
       .post-list {
         list-style: none;
         padding: 0;
         margin: 0;
+        display: grid;
+        gap: 0.9rem;
       }
       .post-list li {
-        padding: 1.1rem 0;
-        border-bottom: 1px solid var(--line);
+        position: relative;
+        background: var(--card);
+        color: var(--ink);
+        border-radius: 20px;
+        padding: 1.25rem 3.5rem 1.3rem 1.4rem;
+        transition: transform 0.15s ease;
+      }
+      .post-list li:hover {
+        transform: translateY(-2px) rotate(-0.4deg);
+      }
+      .post-list li::after {
+        content: '>>>';
+        position: absolute;
+        right: 1.2rem;
+        bottom: 1.1rem;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        font-size: 0.85rem;
+        color: var(--card-muted);
       }
       .post-list a {
-        font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
-        font-size: 1.25rem;
-        font-weight: 700;
-        color: var(--text);
+        font-size: 1.5rem;
+        font-weight: 800;
+        line-height: 1.12;
+        letter-spacing: -0.035em;
+        color: var(--ink);
         text-decoration: none;
       }
-      .post-list a:hover {
-        text-decoration: underline;
-        text-decoration-color: var(--accent);
+      .post-list a::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 20px;
+      }
+      .post-list li:hover a {
+        background: var(--yellow);
+        border-radius: 0.14em;
+        box-shadow: 0.18em 0 0 var(--yellow), -0.18em 0 0 var(--yellow);
       }
       .post-list p {
-        margin: 0.25rem 0 0;
-        color: var(--muted);
+        margin: 0.45rem 0 0;
+        color: var(--card-muted);
+        line-height: 1.5;
       }
       .post-list time {
-        font-size: 0.875rem;
-        color: var(--muted);
+        display: inline-block;
+        margin-bottom: 0.55rem;
+        background: var(--ink);
+        color: #fff;
+        font-size: 0.78rem;
+        font-weight: 700;
+        padding: 0.1rem 0.6rem;
+        border-radius: 999px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .post-list li {
+          transition: none;
+        }
+        .post-list li:hover {
+          transform: none;
+        }
       }
     </style>
   </body>

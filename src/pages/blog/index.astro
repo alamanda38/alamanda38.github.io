@@ -8,7 +8,18 @@ const posts = await getPosts();
 ---
 
 <Base title={`Blog — ${SITE_TITLE}`} description={`Semua tulisan di blog ${SITE_TITLE}.`}>
-  <h1>Blog</h1>
-  <p class="muted">{posts.length} tulisan</p>
+  <header class="page-head">
+    <h1>Semua <mark>tulisan</mark></h1>
+    <p class="hand">{posts.length} tulisan sejauh ini</p>
+  </header>
   <PostList posts={posts} />
 </Base>
+
+<style>
+  .page-head {
+    padding: 1.5rem 0 2rem;
+  }
+  .page-head .hand {
+    margin: 0.4rem 0 0;
+  }
+</style>

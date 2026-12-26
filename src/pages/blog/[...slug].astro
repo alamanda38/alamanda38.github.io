@@ -37,18 +37,46 @@ const jsonLd = {
         {updatedDate && <span> · diperbarui <FormattedDate date={updatedDate} /></span>}
       </p>
       <h1>{title}</h1>
+      <p class="hand">{description}</p>
     </header>
-    <Content />
+    <div class="prose">
+      <Content />
+    </div>
   </article>
-  <p class="back"><a href="/blog/">← Semua tulisan</a></p>
+  <p class="back"><a href="/blog/">&lt;&lt;&lt; Semua tulisan</a></p>
 </Base>
 
 <style>
+  article header {
+    padding: 1.5rem 0 1.5rem;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 2rem;
+  }
   .meta {
-    margin: 0 0 0.5rem;
-    font-size: 0.9375rem;
+    margin: 0 0 0.9rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  article header .hand {
+    margin: 0.6rem 0 0;
+    text-decoration: none;
+  }
+  .prose {
+    font-size: 1.125rem;
+    color: #e4e5e1;
+  }
+  .prose :global(h2) {
+    color: var(--text);
+  }
+  .prose :global(strong) {
+    color: #fff;
   }
   .back {
     margin-top: 3rem;
+  }
+  .back a {
+    font-weight: 800;
+    text-decoration: none;
+    letter-spacing: -0.01em;
   }
 </style>
