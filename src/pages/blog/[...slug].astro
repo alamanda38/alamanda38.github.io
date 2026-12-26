@@ -1,0 +1,54 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import FormattedDate from '../../components/FormattedDate.astro';
+import { getPosts } from '../../posts';
+import { SITE_TITLE, AUTHOR } from '../../consts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { title, description, pubDate, updatedDate } = post.data;
+const { Content } = await render(post);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  datePublished: pubDate.toISOString(),
+  dateModified: (updatedDate ?? pubDate).toISOString(),
+  inLanguage: 'id',
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site),
+  author: { '@type': 'Person', name: AUTHOR, url: Astro.site },
+};
+---
+
+<Base title={`${title} — ${SITE_TITLE}`} description={description} type="article" pubDate={pubDate} updatedDate={updatedDate}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <article>
+    <header>
+      <p class="muted meta">
+        <FormattedDate date={pubDate} />
+        {updatedDate && <span> · diperbarui <FormattedDate date={updatedDate} /></span>}
+      </p>
+      <h1>{title}</h1>
+    </header>
+    <Content />
+  </article>
+  <p class="back"><a href="/blog/">← Semua tulisan</a></p>
+</Base>
+
+<style>
+  .meta {
+    margin: 0 0 0.5rem;
+    font-size: 0.9375rem;
+  }
+  .back {
+    margin-top: 3rem;
+  }
+</style>

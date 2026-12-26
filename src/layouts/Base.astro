@@ -1,0 +1,241 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import { SITE_TITLE, SITE_LANG, AUTHOR, SOCIALS } from '../consts';
+
+interface Props {
+  title: string;
+  description: string;
+  type?: 'website' | 'article';
+  pubDate?: Date;
+  updatedDate?: Date;
+}
+
+const props = Astro.props;
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/', label: 'Beranda', active: path === '/' },
+  { href: '/blog/', label: 'Blog', active: path.startsWith('/blog') },
+];
+---
+
+<!doctype html>
+<html lang={SITE_LANG}>
+  <head>
+    <BaseHead {...props} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#konten">Langsung ke konten</a>
+    <header class="site-header">
+      <a class="brand" href="/">
+        <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+          <g fill="var(--accent)">
+            <ellipse cx="16" cy="8" rx="5" ry="7" />
+            <ellipse cx="16" cy="8" rx="5" ry="7" transform="rotate(72 16 16)" />
+            <ellipse cx="16" cy="8" rx="5" ry="7" transform="rotate(144 16 16)" />
+            <ellipse cx="16" cy="8" rx="5" ry="7" transform="rotate(216 16 16)" />
+            <ellipse cx="16" cy="8" rx="5" ry="7" transform="rotate(288 16 16)" />
+          </g>
+          <circle cx="16" cy="16" r="3.2" fill="var(--accent-deep)" />
+        </svg>
+        <span>{SITE_TITLE}</span>
+      </a>
+      <nav aria-label="Navigasi utama">
+        {nav.map((item) => (
+          <a href={item.href} aria-current={item.active ? 'page' : undefined}>{item.label}</a>
+        ))}
+      </nav>
+    </header>
+
+    <main id="konten">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; {new Date().getFullYear()} {AUTHOR}</p>
+      <p>
+        {SOCIALS.map((s) => (
+          <a href={s.url} rel="me noopener" target="_blank">{s.name}</a>
+        ))}
+        <a href="/rss.xml">RSS</a>
+      </p>
+    </footer>
+
+    <style is:global>
+      :root {
+        --bg: #fffdf7;
+        --surface: #fff6dc;
+        --text: #2a2418;
+        --muted: #6f6650;
+        --line: #eadfbf;
+        --accent: #f2b705;
+        --accent-deep: #9a6a00;
+        --link: #7a5200;
+        color-scheme: light dark;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #17140d;
+          --surface: #221d11;
+          --text: #f3ecd9;
+          --muted: #b3a88a;
+          --line: #3a3220;
+          --accent: #f5c228;
+          --accent-deep: #c98f00;
+          --link: #f5c228;
+        }
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0 auto;
+        max-width: 42rem;
+        padding: 0 1.25rem;
+        background: var(--bg);
+        color: var(--text);
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        font-size: 1.0625rem;
+        line-height: 1.7;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+        line-height: 1.2;
+        letter-spacing: -0.01em;
+        text-wrap: balance;
+      }
+      h1 {
+        font-size: clamp(2rem, 6vw, 2.75rem);
+        margin: 0 0 0.75rem;
+      }
+      h2 {
+        font-size: 1.5rem;
+        margin: 2.5rem 0 0.75rem;
+      }
+      a {
+        color: var(--link);
+        text-underline-offset: 0.2em;
+      }
+      a:hover {
+        text-decoration-thickness: 2px;
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent-deep);
+        outline-offset: 3px;
+        border-radius: 4px;
+      }
+      img {
+        max-width: 100%;
+        height: auto;
+      }
+      pre {
+        overflow-x: auto;
+        padding: 1rem;
+        border-radius: 8px;
+      }
+      blockquote {
+        margin: 1.5rem 0;
+        padding-left: 1rem;
+        border-left: 3px solid var(--accent);
+        color: var(--muted);
+      }
+      .skip {
+        position: absolute;
+        left: -999px;
+      }
+      .skip:focus {
+        left: 1rem;
+        top: 1rem;
+        background: var(--surface);
+        padding: 0.5rem 0.75rem;
+      }
+      .site-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1.5rem 0;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 700;
+        color: var(--text);
+        text-decoration: none;
+      }
+      .site-header nav {
+        display: flex;
+        gap: 1.25rem;
+      }
+      .site-header nav a {
+        color: var(--muted);
+        text-decoration: none;
+        padding: 0.25rem 0;
+        border-bottom: 2px solid transparent;
+      }
+      .site-header nav a:hover,
+      .site-header nav a[aria-current='page'] {
+        color: var(--text);
+        border-bottom-color: var(--accent);
+      }
+      main {
+        padding: 2rem 0 3rem;
+        min-height: 60vh;
+      }
+      .site-footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.5rem 1rem;
+        padding: 1.5rem 0 2.5rem;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 0.9375rem;
+      }
+      .site-footer p {
+        margin: 0;
+        display: flex;
+        gap: 1rem;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .post-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .post-list li {
+        padding: 1.1rem 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .post-list a {
+        font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--text);
+        text-decoration: none;
+      }
+      .post-list a:hover {
+        text-decoration: underline;
+        text-decoration-color: var(--accent);
+      }
+      .post-list p {
+        margin: 0.25rem 0 0;
+        color: var(--muted);
+      }
+      .post-list time {
+        font-size: 0.875rem;
+        color: var(--muted);
+      }
+    </style>
+  </body>
+</html>

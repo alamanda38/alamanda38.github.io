@@ -1,0 +1,111 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import { getPosts } from '../posts';
+import { SITE_TITLE, SITE_DESCRIPTION, AUTHOR, SOCIALS } from '../consts';
+
+const posts = (await getPosts()).slice(0, 5);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  url: Astro.site,
+  inLanguage: 'id',
+  author: { '@type': 'Person', name: AUTHOR, url: Astro.site, sameAs: SOCIALS.map((s) => s.url) },
+};
+---
+
+<Base title={`${SITE_TITLE} — Blog & catatan pribadi`} description={SITE_DESCRIPTION}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <section class="hero">
+    <h1>Hai, aku {AUTHOR}.</h1>
+    <p class="lead">
+      Selamat datang di sudut kecilku di internet. Di sini aku menulis cerita, catatan, dan hal-hal
+      yang sedang kupelajari.
+    </p>
+  </section>
+
+  <section aria-labelledby="tulisan">
+    <div class="section-head">
+      <h2 id="tulisan">Tulisan terbaru</h2>
+      <a href="/blog/">Semua tulisan →</a>
+    </div>
+    <PostList posts={posts} />
+  </section>
+
+  <section aria-labelledby="sosial">
+    <h2 id="sosial">Temui aku di</h2>
+    <ul class="socials">
+      {SOCIALS.map((s) => (
+        <li>
+          <a href={s.url} rel="me noopener" target="_blank">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4.2" />
+              <circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none" />
+            </svg>
+            <span>
+              <strong>{s.name}</strong>
+              <span class="muted">{s.handle}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding: 1.5rem 0 0.5rem;
+  }
+  .lead {
+    font-size: 1.2rem;
+    color: var(--muted);
+    max-width: 34rem;
+    margin: 0;
+  }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .section-head a {
+    font-size: 0.9375rem;
+    white-space: nowrap;
+  }
+  .socials {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .socials a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.1rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .socials a:hover {
+    border-color: var(--accent);
+  }
+  .socials a > span {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+  }
+  .socials .muted {
+    font-size: 0.9375rem;
+  }
+</style>

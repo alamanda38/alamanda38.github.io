@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { getPosts } from '../../posts';
+import { SITE_TITLE } from '../../consts';
+
+const posts = await getPosts();
+---
+
+<Base title={`Blog — ${SITE_TITLE}`} description={`Semua tulisan di blog ${SITE_TITLE}.`}>
+  <h1>Blog</h1>
+  <p class="muted">{posts.length} tulisan</p>
+  <PostList posts={posts} />
+</Base>
